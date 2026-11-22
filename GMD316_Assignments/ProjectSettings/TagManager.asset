@@ -6,6 +6,8 @@ TagManager:
   tags:
   - InteractableItem
   - GameManager
+  - Bullet
+  - QuitButton
   layers:
   - Default
   - TransparentFX
@@ -13,10 +15,10 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
+  - Enemy
+  - Player
+  - EnemyBullet
+  - PlayerBullet
   - 
   - 
   - 

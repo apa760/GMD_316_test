@@ -1,31 +1,38 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PlayerStats : MonoBehaviour
 {
-    [SerializeField] private int _health = 3;
-    public int currentHealth
+    public UnityEvent<string> PLAYER_DIED;
+    public bool isAlive = true;
+    public string whoHitPlayer;
+
+    [SerializeField] private float _health = 3f;
+    public float currentHealth
     {
         get { return _health; }
         set { 
-            _health = Mathf.Clamp(value, 0, 5);
+            _health = Mathf.Clamp(value, 0f, 5f);
             _health = value;
-            if (_health <= 0)
+            if (_health <= 0f)
             {
                 isAlive = false;
+                gameObject.SetActive(false);
+                PLAYER_DIED.Invoke(whoHitPlayer);
             }
         }
     }
-    [SerializeField] private int _moveSpeed = 5;
-    public int currentMoveSpeed
+    [SerializeField] private float _moveSpeed = 5f;
+    public float currentMoveSpeed
     {
         get { return _moveSpeed; }
         set { 
-            _moveSpeed = Mathf.Clamp(value, 0, 100);
+            _moveSpeed = Mathf.Clamp(value, 0f, 100f);
             _moveSpeed = value;
         }
     }
-    [SerializeField] private int _mechParts = 0;
-    public int currentMechParts
+    [SerializeField] private float _mechParts = 0f;
+    public float currentMechParts
     {
         get { return _mechParts; }
         set {
@@ -34,6 +41,16 @@ public class PlayerStats : MonoBehaviour
         }
     }
 
-    public bool isAlive = true;
+
+    public void OnCollisionEnter2D(Collision2D col)
+    {
+        if(col.gameObject.tag == "Bullet")
+        {
+            Bullet bullet = col.gameObject.GetComponent<Bullet>();
+            whoHitPlayer = bullet.whoFired;
+            currentHealth -= bullet.damage;
+
+        }
+    }
 
 }

@@ -24,6 +24,6 @@ MonoBehaviour:
   currentDamage: 10
   currentFireSpeed: 50
   currentAmmo: 3
-  currentMaxAmmo: 11
+  currentMaxAmmo: 4
   currentReloadSpeed: 1
-  bulletPrefab: {fileID: 8221669932882851913, guid: 590bfd61f91865640a65662384ce2004, type: 3}
+  bulletPrefab: {fileID: 8221669932882851913, guid: 1a0638ba802050643b9f0590608f3cdf, type: 3}

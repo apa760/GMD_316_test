@@ -14,15 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponObject
   weaponSprite: {fileID: 3625043607559282579, guid: e9f112afb9850b742a4eed1ae517f245, type: 3}
   weaponName: Mega Cannon
-  idNumber: 3
   weaponDamage: 50
   weaponFireSpeed: 15
   weaponMaxAmmo: 3
   weaponReloadSpeed: 0.5
   upgrades: []
-  currentDamage: 0
-  currentFireSpeed: 0
-  currentAmmo: 0
-  currentMaxAmmo: 0
+  currentDamage: 50
+  currentFireSpeed: 15
+  currentAmmo: 3
+  currentMaxAmmo: 3
   currentReloadSpeed: 0
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 8221669932882851913, guid: 590bfd61f91865640a65662384ce2004, type: 3}

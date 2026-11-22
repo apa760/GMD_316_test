@@ -6,9 +6,12 @@ public class Bullet : MonoBehaviour
 
     [SerializeField] private float _bulletSpeed;
     public float currentBulletSpeed;
-
+    public float damage;
+    public float xDirection = 1.0f;
 
     public float lifespan = 3.0f;
+
+    public string whoFired = "";
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -25,7 +28,7 @@ public class Bullet : MonoBehaviour
     {
         if(rb != null)
         {
-            rb.MovePosition(rb.position + Vector2.right * currentBulletSpeed * Time.fixedDeltaTime);
+            rb.MovePosition(rb.position + new Vector2(xDirection, 0) * currentBulletSpeed * Time.fixedDeltaTime);
         }
 
         lifespan -= Time.fixedDeltaTime;
@@ -43,9 +46,6 @@ public class Bullet : MonoBehaviour
 
     public void OnCollisionEnter2D(Collision2D collider)
     {
-        if(collider.gameObject.tag == "Enemy")
-        {
-            Destroy(gameObject);
-        }
+        Destroy(gameObject);
     }
 }

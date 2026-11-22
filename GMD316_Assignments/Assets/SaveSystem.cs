@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.IO;
+using UnityEngine.UI;
 
 public class SaveSystem : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class SaveSystem : MonoBehaviour
 
     public GameObject player;
     public ScoreManager scoreManager;
+    public AnalyticDataCollection analyticsData;
 
     string jsonData;
 
@@ -17,6 +19,18 @@ public class SaveSystem : MonoBehaviour
 
     private Vector2 spawnPositionPlayer = new Vector2(-22, 0);
 
+    void Start()
+    {
+        PlayerStats stats = player.GetComponent<PlayerStats>();
+        stats.PLAYER_DIED.AddListener(analyticsData.TrackScore);
+        stats.PLAYER_DIED.AddListener(analyticsData.TrackEnemyWhoKilledPlayer);
+        Button quitButton = GameObject.FindWithTag("QuitButton").GetComponent<Button>();
+        if (quitButton != null)
+        {
+            Debug.Log(quitButton);
+            quitButton.onClick.AddListener(analyticsData.TrackQuitButton);
+        }
+    }
 
     void Update()
     {
@@ -95,8 +109,8 @@ public class SaveSystem : MonoBehaviour
 public class SaveDataObj
 {
     public int savedPoints;
-    public int playerHealth;
-    public int playerParts;
+    public float playerHealth;
+    public float playerParts;
     public int playerWeaponID;
     public List<int> playerUpgradeIDs = new List<int>();
     

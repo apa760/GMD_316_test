@@ -4,7 +4,7 @@ using UnityEngine.Events;
 
 public class WeaponSystem : MonoBehaviour
 {
-
+    public ParticleSystem gunSmokeParticles;
     public WeaponObject weaponObject;
     [SerializeField] private GameObject firePoint;
 
@@ -38,6 +38,7 @@ public class WeaponSystem : MonoBehaviour
         {
             GameObject newBullet = Instantiate(weaponObject.bulletPrefab, firePoint.transform.position, Quaternion.identity);
             weaponObject.currentAmmo -= 1;
+            gunSmokeParticles.Play();
             GUN_FIRED.Invoke();
             if(weaponObject.currentAmmo == 0)
             {
