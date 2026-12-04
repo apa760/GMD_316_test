@@ -2,7 +2,7 @@ using UnityEngine;
 using Unity.Netcode;
 
 
-public class PlayerMovement : NetworkBehaviour
+public class PlayerMovement : MonoBehaviour //NetworkBehavior
 {
     private PlayerStats playerStats;
     private Rigidbody2D rb;
@@ -18,7 +18,7 @@ public class PlayerMovement : NetworkBehaviour
 
    void Update()
    {
-       if( !IsOwner) return;
+       //if( !IsOwner) return;
        
        movement.x = Input.GetAxisRaw("Horizontal");
        movement.y = Input.GetAxisRaw("Vertical");

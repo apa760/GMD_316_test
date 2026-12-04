@@ -34,18 +34,19 @@ public class WeaponSystem : MonoBehaviour
 
     public void Fire()
     {
-        if(weaponObject.currentAmmo > 0)
+        if(weaponObject.currentAmmo == 0)
         {
-            GameObject newBullet = Instantiate(weaponObject.bulletPrefab, firePoint.transform.position, Quaternion.identity);
-            weaponObject.currentAmmo -= 1;
-            gunSmokeParticles.Play();
-            GUN_FIRED.Invoke();
-            if(weaponObject.currentAmmo == 0)
-            {
-                StartCoroutine(Reload());
-            }
+            return;
         }
-
+        GameObject newBullet = Instantiate(weaponObject.bulletPrefab, firePoint.transform.position, Quaternion.identity);
+        weaponObject.currentAmmo -= 1;
+        gunSmokeParticles.Play();
+        GUN_FIRED.Invoke();
+        if(weaponObject.currentAmmo == 0)
+        {
+            StartCoroutine(Reload());
+        }
+        
     }
 
     

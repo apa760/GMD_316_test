@@ -4,7 +4,13 @@ public class PauseMenu : MonoBehaviour
 {
     public GameObject gfx;
 
-    // Update is called once per frame
+   
+
+    void Start()
+    {
+        gfx.SetActive(false);
+    }
+
     void Update()
     {
         if(Input.GetKeyDown(KeyCode.P))

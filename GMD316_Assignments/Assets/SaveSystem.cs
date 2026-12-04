@@ -17,7 +17,7 @@ public class SaveSystem : MonoBehaviour
 
     SaveDataObj tempSaveData;
 
-    private Vector2 spawnPositionPlayer = new Vector2(-22, 0);
+    private Vector2 spawnPositionPlayer = new Vector2(-20, 0);
 
     void Start()
     {
@@ -27,8 +27,8 @@ public class SaveSystem : MonoBehaviour
         Button quitButton = GameObject.FindWithTag("QuitButton").GetComponent<Button>();
         if (quitButton != null)
         {
-            Debug.Log(quitButton);
             quitButton.onClick.AddListener(analyticsData.TrackQuitButton);
+            Application.Quit();
         }
     }
 

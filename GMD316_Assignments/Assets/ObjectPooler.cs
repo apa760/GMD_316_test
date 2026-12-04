@@ -5,13 +5,26 @@ public class ObjectPooler : MonoBehaviour
 {
 
     public GameObject objectToPool;
+    public List<GameObject> objectsToPool = new List<GameObject>();
     public int poolSize;
     public List<GameObject> objectPool = new List<GameObject>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        InitializePool(objectToPool, poolSize);
+        if(objectsToPool.Count == 0)
+        {
+            InitializePool(objectToPool, poolSize);
+        }
+        else
+        {
+            foreach (GameObject obj in objectsToPool)
+            {
+                InitializePool(obj, poolSize);
+            }
+            
+        }
+        
     }
 
 
