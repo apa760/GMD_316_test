@@ -5567,8 +5567,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPooler
   objectToPool: {fileID: 0}
   objectsToPool:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 4278730441962223145, guid: 07359ad10f8d20e47a1eab525f116102, type: 3}
+  - {fileID: 4278730441962223145, guid: df51d5d5c97e4b141a17e0e84fd2bc8b, type: 3}
   poolSize: 3
   objectPool: []
 --- !u!114 &1724108145
