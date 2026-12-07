@@ -32,7 +32,7 @@ public class PhudManager : MonoBehaviour
         
     }
 
-    private void InitializePHUD()
+    public void InitializePHUD()
     {
         if(weaponIcon != null)
         {
@@ -42,10 +42,24 @@ public class PhudManager : MonoBehaviour
         
         for (int i = 0; i < playerStats.currentHealth; i++)
         {
+            if(healthIcons.transform.childCount > 0)
+            {
+                foreach(Transform child in healthIcons.transform)
+                {
+                    Destroy(child.gameObject);
+                }
+            }
             Instantiate(heartIconPrefab, healthIcons.transform);
         }
         for (int i = 0; i < weaponSystem.weaponObject.currentAmmo; i++)
         {
+            if(ammoIcons.transform.childCount > 0)
+            {
+                foreach(Transform child in ammoIcons.transform)
+                {
+                    Destroy(child.gameObject);
+                }
+            }
             Instantiate(ammoIconPrefab, ammoIcons.transform);
         }
     }

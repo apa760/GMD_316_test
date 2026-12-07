@@ -11,7 +11,11 @@ public class SaveSystem : MonoBehaviour
 
     public GameObject player;
     public ScoreManager scoreManager;
+    public EnemySpawner enemySpawner;
+    public UpgradeSpawner upgradeSpawner;
     public AnalyticDataCollection analyticsData;
+
+    public PhudManager phudManager;
 
     string jsonData;
 
@@ -62,6 +66,8 @@ public class SaveSystem : MonoBehaviour
             newSaveData.playerUpgradeIDs.Add(upgradeDatabase.objectIdDict[upgrade]);
         }
 
+        newSaveData.playerWeaponAmmo = weaponSystem.weaponObject.currentAmmo;
+
         jsonData = JsonUtility.ToJson(newSaveData);
         tempSaveData = newSaveData;
         File.WriteAllText(Application.persistentDataPath + "/savefile.json", jsonData);
@@ -84,11 +90,11 @@ public class SaveSystem : MonoBehaviour
         playerStats.currentHealth = newLoadData.playerHealth;
         playerStats.currentMechParts = newLoadData.playerParts;
 
+
         if(weaponDatabase.objectIDSwap[newLoadData.playerWeaponID] is WeaponObject weapon)
         {
             weaponSystem.weaponObject = weapon;
         }
-        
         
         weaponSystem.weaponObject.upgrades.Clear();
         foreach (int upgradeID in newLoadData.playerUpgradeIDs)
@@ -100,6 +106,12 @@ public class SaveSystem : MonoBehaviour
             
         }
         
+        weaponSystem.weaponObject.currentAmmo = newLoadData.playerWeaponAmmo;
+
+        phudManager.InitializePHUD();
+
+        upgradeSpawner.objectPooler.KillPool();
+        enemySpawner.objectPooler.KillPool();
         
     }
 
@@ -112,6 +124,7 @@ public class SaveDataObj
     public float playerHealth;
     public float playerParts;
     public int playerWeaponID;
+    public int playerWeaponAmmo;
     public List<int> playerUpgradeIDs = new List<int>();
     
 }

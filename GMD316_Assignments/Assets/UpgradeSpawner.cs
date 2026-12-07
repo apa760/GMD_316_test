@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class UpgradeSpawner : MonoBehaviour
 {
-    ObjectPooler objectPooler;
+    public ObjectPooler objectPooler;
 
     public float spawnSpan = 10.5f;
     public float spawnTimer = 3f;

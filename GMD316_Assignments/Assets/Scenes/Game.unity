@@ -245,7 +245,10 @@ MonoBehaviour:
   upgradeDatabase: {fileID: 11400000, guid: 65d4033a5aedcc84e8e5a596331d551a, type: 2}
   player: {fileID: 483797151}
   scoreManager: {fileID: 777067293}
+  enemySpawner: {fileID: 1333222362}
+  upgradeSpawner: {fileID: 1724108145}
   analyticsData: {fileID: 158223774}
+  phudManager: {fileID: 1245174132}
 --- !u!114 &158223774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4572,6 +4575,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96c599e840eae50468876d5ff1655326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  objectPooler: {fileID: 0}
   spawnSpan: 10.5
   spawnTimer: 3
 --- !u!114 &1333222363
@@ -5583,6 +5587,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d52753fe8ab7bf0489453c007713a328, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeSpawner
+  objectPooler: {fileID: 0}
   spawnSpan: 10.5
   spawnTimer: 3
 --- !u!1 &1834188884

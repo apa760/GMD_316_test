@@ -61,4 +61,16 @@ public class ObjectPooler : MonoBehaviour
     {
         objectToPool.SetActive(false);
     }
+
+    public void KillPool()
+    {
+        foreach (GameObject obj in objectPool)
+        {
+            if (obj.activeInHierarchy)
+            {
+                obj.SetActive(false);
+            }
+
+        }
+    }
 }
