@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public class SaveSystem : MonoBehaviour
 {
     public ObjectDatabase weaponDatabase;
-    public ObjectDatabase upgradeDatabase;
+    //public ObjectDatabase upgradeDatabase;
 
 
     public GameObject player;
@@ -61,10 +61,10 @@ public class SaveSystem : MonoBehaviour
 
         newSaveData.playerWeaponID = weaponDatabase.objectIdDict[weaponSystem.weaponObject];
 
-        foreach (UpgradeObject upgrade in weaponSystem.weaponObject.upgrades)
-        {
-            newSaveData.playerUpgradeIDs.Add(upgradeDatabase.objectIdDict[upgrade]);
-        }
+        //foreach (UpgradeObject upgrade in weaponSystem.weaponObject.upgrades)
+        //{
+        //    newSaveData.playerUpgradeIDs.Add(upgradeDatabase.objectIdDict[upgrade]);
+        //}
 
         newSaveData.playerWeaponAmmo = weaponSystem.weaponObject.currentAmmo;
 
@@ -96,15 +96,15 @@ public class SaveSystem : MonoBehaviour
             weaponSystem.weaponObject = weapon;
         }
         
-        weaponSystem.weaponObject.upgrades.Clear();
-        foreach (int upgradeID in newLoadData.playerUpgradeIDs)
-        {
-            if(upgradeDatabase.objectIDSwap[upgradeID] is UpgradeObject upgrade)
-            {
-                weaponSystem.weaponObject.upgrades.Add(upgrade);
-            }
-            
-        }
+        //weaponSystem.weaponObject.upgrades.Clear();
+        //foreach (int upgradeID in newLoadData.playerUpgradeIDs)
+        //{
+        //    if(upgradeDatabase.objectIDSwap[upgradeID] is UpgradeObject upgrade)
+        //    {
+        //        weaponSystem.weaponObject.upgrades.Add(upgrade);
+        //    }
+        //    
+        //}
         
         weaponSystem.weaponObject.currentAmmo = newLoadData.playerWeaponAmmo;
 
@@ -125,6 +125,6 @@ public class SaveDataObj
     public float playerParts;
     public int playerWeaponID;
     public int playerWeaponAmmo;
-    public List<int> playerUpgradeIDs = new List<int>();
+    //public List<int> playerUpgradeIDs = new List<int>();
     
 }

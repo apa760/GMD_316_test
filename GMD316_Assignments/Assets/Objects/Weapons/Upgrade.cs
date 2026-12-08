@@ -27,4 +27,13 @@ public class Upgrade : MonoBehaviour
         newPosition = Vector2.MoveTowards(transform.position, new Vector2(-50, transform.position.y), moveSpeed * Time.fixedDeltaTime);
         rb.MovePosition(newPosition);
     }
+
+    public void OnCollisionEnter2D(Collision2D col)
+    {
+        if(col.gameObject.tag == "Player")
+        {
+            col.gameObject.GetComponent<WeaponSystem>().GetNewWeapon(weaponObject);
+            gameObject.SetActive(false);
+        }
+    }
 }

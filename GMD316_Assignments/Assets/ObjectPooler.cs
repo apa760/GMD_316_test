@@ -50,7 +50,16 @@ public class ObjectPooler : MonoBehaviour
 
         }
 
-        GameObject newObject = Instantiate(objectToPool);
+        GameObject newObject;
+        if(objectsToPool.Count == 0)
+        {
+            newObject = Instantiate(objectToPool);
+        }
+        else
+        {
+            int randObj = Random.Range(0, objectsToPool.Count - 1);
+            newObject = Instantiate(objectsToPool[randObj]);
+        }
         objectPool.Add(newObject);
         newObject.SetActive(true);
 

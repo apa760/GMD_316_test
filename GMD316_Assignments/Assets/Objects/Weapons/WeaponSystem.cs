@@ -57,4 +57,11 @@ public class WeaponSystem : MonoBehaviour
         GUN_RELOADED.Invoke();
         yield break;
     }
+
+    public void GetNewWeapon(WeaponObject weapon)
+    {
+        weaponObject = weapon;
+        weaponObject.SetWeaponStats();
+        StartCoroutine(Reload());
+    }
 }

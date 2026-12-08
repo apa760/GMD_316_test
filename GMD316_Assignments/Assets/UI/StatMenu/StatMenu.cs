@@ -15,8 +15,8 @@ public class StatMenu : MonoBehaviour
     public TextMeshProUGUI partsTextObj;
 
     public TextMeshProUGUI weaponNameTextObj;
-    public GameObject upgradesNamesList;
-    public GameObject upgradeNameTextObjPrefab;
+    //public GameObject upgradesNamesList;
+    //public GameObject upgradeNameTextObjPrefab;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -74,21 +74,21 @@ public class StatMenu : MonoBehaviour
 
         weaponNameTextObj.text = weaponSystem.weaponObject.weaponName;
 
-        if(upgradesNamesList.transform.childCount > 0)
-        {
-            for (int i = 0; i < upgradesNamesList.transform.childCount; i++)
-            {
-                Destroy(upgradesNamesList.transform.GetChild(i).gameObject);
-            }
-        }
+        // if(upgradesNamesList.transform.childCount > 0)
+        // {
+        //     for (int i = 0; i < upgradesNamesList.transform.childCount; i++)
+        //     {
+        //         Destroy(upgradesNamesList.transform.GetChild(i).gameObject);
+        //     }
+        // }
 
-        if(weaponSystem.weaponObject.upgrades.Count > 0)
-        {
-            foreach (UpgradeObject upgradeObject in weaponSystem.weaponObject.upgrades)
-            {
-                GameObject newTMProUGUI = Instantiate(upgradeNameTextObjPrefab, upgradesNamesList.transform);
-                newTMProUGUI.GetComponent<TextMeshProUGUI>().text = upgradeObject.upgradeName;
-            }
-        }
+        // if(weaponSystem.weaponObject.upgrades.Count > 0)
+        // {
+        //     foreach (UpgradeObject upgradeObject in weaponSystem.weaponObject.upgrades)
+        //     {
+        //         GameObject newTMProUGUI = Instantiate(upgradeNameTextObjPrefab, upgradesNamesList.transform);
+        //         newTMProUGUI.GetComponent<TextMeshProUGUI>().text = upgradeObject.upgradeName;
+        //     }
+        // }
     }
 }

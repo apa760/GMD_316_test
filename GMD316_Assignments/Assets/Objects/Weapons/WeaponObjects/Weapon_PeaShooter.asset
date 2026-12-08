@@ -17,13 +17,10 @@ MonoBehaviour:
   weaponDamage: 10
   weaponFireSpeed: 50
   weaponMaxAmmo: 3
-  weaponReloadSpeed: 0
-  upgrades:
-  - {fileID: 11400000, guid: 991cb87bd1a6e8548834d1a40ebfdc0b, type: 2}
-  - {fileID: 11400000, guid: 22298db3f6bc98f43a0d8ae4aa002859, type: 2}
-  currentDamage: 10
-  currentFireSpeed: 50
-  currentAmmo: 3
-  currentMaxAmmo: 4
-  currentReloadSpeed: 1
+  weaponReloadSpeed: 1
+  currentDamage: 0
+  currentFireSpeed: 0
+  currentAmmo: 0
+  currentMaxAmmo: 0
+  currentReloadSpeed: 0
   bulletPrefab: {fileID: 8221669932882851913, guid: 1a0638ba802050643b9f0590608f3cdf, type: 3}
