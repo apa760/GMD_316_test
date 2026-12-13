@@ -36,6 +36,7 @@ public class WeaponObject : ScriptableObject
         currentFireSpeed = weaponFireSpeed;
         currentMaxAmmo = weaponMaxAmmo;
         currentAmmo = currentMaxAmmo;
+        currentReloadSpeed = weaponReloadSpeed;
 
         // if(upgrades.Count > 0)
         // {

@@ -16,12 +16,11 @@ MonoBehaviour:
   weaponName: Mega Cannon
   weaponDamage: 50
   weaponFireSpeed: 15
-  weaponMaxAmmo: 3
-  weaponReloadSpeed: 0.5
-  upgrades: []
+  weaponMaxAmmo: 2
+  weaponReloadSpeed: 1.5
   currentDamage: 50
   currentFireSpeed: 15
   currentAmmo: 3
   currentMaxAmmo: 3
-  currentReloadSpeed: 0
+  currentReloadSpeed: 1.5
   bulletPrefab: {fileID: 8221669932882851913, guid: 590bfd61f91865640a65662384ce2004, type: 3}

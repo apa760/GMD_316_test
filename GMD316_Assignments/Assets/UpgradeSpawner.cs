@@ -30,6 +30,6 @@ public class UpgradeSpawner : MonoBehaviour
         float randPosY = Random.Range(transform.position.y - spawnSpan, transform.position.y + spawnSpan);
         GameObject newUpgrade = objectPooler.GetObjectFromPool();
         newUpgrade.transform.position = new Vector2(transform.position.x, randPosY);
-        //newUpgrade.GetComponent<EnemyAI>().Spawn();
+        
     }
 }
